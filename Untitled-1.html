@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>HACKER TERMINAL</title>
+
+<style>
+body {
+    background: black;
+    color: #00ff41;
+    font-family: monospace;
+    padding: 20px;
+    overflow: hidden;
+}
+
+h1 {
+    text-align: center;
+    text-shadow: 0 0 15px #00ff41;
+}
+
+#terminal {
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.blink {
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.bar {
+    width: 100%;
+    border: 1px solid #00ff41;
+    height: 20px;
+}
+
+#progress {
+    background: #00ff41;
+    width: 0%;
+    height: 100%;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>⚠ SYSTEM ACCESS TERMINAL ⚠</h1>
+
+<div id="terminal"></div>
+
+<br>
+<div class="bar">
+    <div id="progress"></div>
+</div>
+
+<p id="status">INITIALIZING...</p>
+
+<script>
+
+const terminal = document.getElementById("terminal");
+
+const messages = [
+    "[SYSTEM] Starting terminal...",
+    "[NETWORK] Connecting to virtual server...",
+    "[ACCESS] Checking simulated security...",
+    "[SYSTEM] Loading virtual files...",
+    "[SCAN] Scanning demo environment...",
+    "[ACCESS] Simulation access granted!",
+    "[SYSTEM] Running visual simulation...",
+    "[SUCCESS] DEMO COMPLETE"
+];
+
+let line = 0;
+
+function typeLine() {
+    if (line < messages.length) {
+        terminal.innerHTML += messages[line] + "\n";
+        line++;
+
+        document.getElementById("progress").style.width =
+            (line / messages.length * 100) + "%";
+
+        setTimeout(typeLine, 1000);
+    } else {
+        document.getElementById("status").innerHTML =
+            "SIMULATION COMPLETE ✓";
+    }
+}
+
+typeLine();
+
+</script>
+
+</body>
+</html>
